@@ -1,6 +1,7 @@
 <script>
   import { parseColor, toHex, formats, contrast, mix, rotate } from './color.js';
   import { copyText } from './copy.js';
+  import Theme from './Theme.svelte';
 
   let tab = $state('convert');
   let text = $state('#2563eb');
@@ -75,7 +76,7 @@
 </script>
 
 <div class="tabs">
-  {#each [['convert', 'Konversi'], ['contrast', 'Kontras'], ['palette', 'Palet']] as [id, name]}
+  {#each [['convert', 'Konversi'], ['contrast', 'Kontras'], ['palette', 'Palet'], ['theme', 'Tema Halaman']] as [id, name]}
     <button class:on={tab === id} onclick={() => (tab = id)}>{name}</button>
   {/each}
 </div>
@@ -126,6 +127,8 @@
   {:else}
     <p class="error">Warna tidak valid.</p>
   {/if}
+{:else if tab === 'theme'}
+  <Theme {color} onpick={setColor} />
 {:else}
   <div class="row">
     <input type="color" value={toHex(solid)} oninput={onPicker} aria-label="warna dasar" />
